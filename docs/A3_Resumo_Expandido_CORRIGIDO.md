@@ -5,38 +5,42 @@
 **Instituição:** Centro Universitário do Planalto Central Apparecido dos Santos (UNICEPLAC), Engenharia de Software.
 
 ## Introdução
+
 O Tetris é um jogo de encaixe em que tetrominós descem por um tabuleiro e o jogador os desloca e gira para completar linhas. Sua implementação reúne entrada digital, lógica de estados, estruturas matriciais, temporização e saída gráfica, temas centrais em sistemas embarcados (LEE; SESHIA, 2017). Este projeto integrador desenvolveu uma versão para ESP32 com display OLED SSD1306 e quatro botões, executada no simulador Wokwi. O objetivo foi entregar uma partida jogável com movimentação, rotação, remoção de linhas, pontuação e game over, conforme o escopo proposto na disciplina (UNICEPLAC, 2026).
 
-A proposta foi realizada por sete estudantes do 7º período de Engenharia de Software do UNICEPLAC. O grupo iniciou o trabalho em 17 de agosto de 2026 e apresentou o jogo em 14 de setembro. Após a apresentação, foram feitos ajustes, testes e revisão da documentação. Este resumo sintetiza o método, a solução implementada, os resultados verificados e as limitações que ainda precisam ser tratadas.
+O protótipo foi desenvolvido entre agosto e novembro de 2026. As iterações integraram circuito, controles, lógica do tabuleiro e display; após a apresentação de setembro, a equipe ajustou o firmware e repetiu os testes funcionais.
 
 Cada tetrominó ocupa quatro células em uma grade. A equipe verificou os deslocamentos antes de atualizar o tabuleiro, aplicando algoritmos e integração entre software e periféricos.
 
 ## Metodologia
-O estudo tem natureza aplicada, pois constrói e verifica um protótipo para atender a requisitos definidos; o desenvolvimento foi incremental, com entregas por aula e revisão de resultados (GIL, 2017). A equipe priorizou o escopo com MoSCoW: primeiro os requisitos Must, depois os Should e, por último, os Could. O Trello organizou o trabalho em Demandas, Desenvolvimento, Teste, Homologação e Produção/Concluído, com responsáveis e checklists (TRELLO, 2026).
 
-O projeto foi organizado em sete frentes, com funções registradas no cronograma e no quadro. A equipe iniciou pelo circuito virtual e pela leitura dos botões; integrou então o tabuleiro, as peças, os controles e a temporização; por fim, acrescentou pontuação, remoção de linhas, game over e reinício. A integração ocorreu no simulador Wokwi, que permitiu observar o display e o Monitor Serial sem placa física (WOKWI, 2026).
+O estudo tem natureza aplicada, pois constrói e verifica um protótipo para atender a requisitos definidos; o desenvolvimento foi incremental, com entregas por aula e revisão de resultados (GIL, 2017). A equipe priorizou o escopo com MoSCoW: primeiro os requisitos Must, depois os Should e Could, preservando a partida funcional dentro do prazo (AGILE BUSINESS CONSORTIUM, 2026). O trabalho foi dividido em sete frentes, registradas no cronograma e no Trello. Essa organização permitiu integrar o circuito, implementar o firmware e verificar as entregas a cada etapa.
 
-O firmware foi escrito em C++ com framework Arduino. O circuito usa ESP32 DevKit C v4, display SSD1306 monocromático de 128 × 64 pixels em I²C e quatro botões ligados aos GPIOs 32, 33, 25 e 26. O display usa SDA no GPIO 21 e SCL no GPIO 22. O sketch utiliza Wire, Adafruit_GFX e Adafruit_SSD1306; os detalhes elétricos foram conferidos com a documentação dos componentes (ADAFRUIT INDUSTRIES, 2026; ESPRESSIF SYSTEMS, 2026).
+O circuito usa ESP32 DevKit C v4, OLED SSD1306 de 128 × 64 pixels por I²C (SDA 21, SCL 22) e quatro botões nos GPIOs 32, 33, 25 e 26. Cada botão fecha para GND e utiliza INPUT_PULLUP. O programa em C++ usa Wire, Adafruit_GFX e Adafruit_SSD1306. A leitura aplica debounce de 50 ms e o laço usa millis() para temporizar a queda sem bloquear a partida. A configuração foi conferida com a documentação dos componentes (ADAFRUIT INDUSTRIES, 2026; ESPRESSIF SYSTEMS, 2026).
 
-A validação combinou três meios: seis testes de um modelo lógico em Python; sete testes do próprio sketch.ino compilado em C++ no computador com stubs para Arduino, Wire e display; e observação de cenários no Wokwi. A matriz de testes relaciona requisitos, procedimento, resultado e ambiente. Testes com stubs verificam o firmware em ambiente host, mas não representam compilação para ESP32 ou teste físico; essa distinção segue a necessidade de registrar condições e critérios dos testes (SOMMERVILLE, 2011).
+No Trello, o cartão “Regras, Pontuação e Game Over” está classificado com as etiquetas Firmware e Produção/Concluído. Seu checklist registra 62 de 62 itens concluídos, incluindo detecção de linhas (9/9), remoção (10/10) e descida dos blocos (10/10). O cartão reúne tarefas, critérios e acompanhamento das funcionalidades do jogo.
 
-Os requisitos funcionais RF01–RF10 e não funcionais RNF01–RNF06 foram associados a procedimentos e resultados. Cada teste definiu condição observável, como bloqueio de colisão, evento único após debounce e atualização de pontuação. A matriz separa resultados do Python, do host C++ e do Wokwi para não generalizar evidências entre ambientes.
+A validação combinou três meios: seis testes de um modelo lógico em Python; sete testes do sketch.ino compilado em C++ no computador com stubs para Arduino, Wire e display; e observação de cenários no Wokwi. A matriz relaciona requisito, condição, procedimento, resultado e ambiente. Os cenários verificam colisão, atualização de estado, resposta aos comandos, pontuação e tela de encerramento. A documentação segue conceitos de teste, execução e relato da ISO/IEC/IEEE 29119-1:2022. Os testes no host não equivalem à compilação para ESP32 nem a ensaios no circuito físico.
+
+Os requisitos funcionais RF01–RF10 e não funcionais RNF01–RNF06 foram associados a procedimentos e resultados. Cada teste definiu condição observável, como bloqueio nas bordas e em células ocupadas, evento único após debounce, fixação da peça e atualização da pontuação. A matriz separa resultados do Python, do host C++ e do Wokwi para registrar o alcance de cada ambiente. Os cenários de remoção usam uma grade controlada com uma linha completa e verificam a limpeza da linha e o deslocamento das células superiores; a pontuação é conferida para as quantidades de linhas previstas. Esses resultados pertencem ao teste C++ no host e não são apresentados como observação visual no Wokwi.
 
 ## Resultados e discussão
-O jogo organiza o fluxo em três estados: TELA_INICIAL, JOGANDO e GAME_OVER. O tabuleiro é uma matriz estática de 20 × 10 células; as sete formas são matrizes 4 × 4. O firmware verifica colisões antes de cada movimento, fixa as peças quando não podem descer e remove as linhas completas, deslocando os blocos acima. A leitura dos botões usa INPUT_PULLUP e debounce de 50 ms. A queda é controlada por millis(), evitando bloquear o laço principal.
 
-Os requisitos obrigatórios de geração das peças, controle, rotação, queda, colisões, fixação, limpeza de linhas, pontuação e encerramento foram implementados no firmware. Entre os itens Should, foram entregues o painel NEXT e o aumento progressivo de velocidade. A tabela de pontos é 100, 300, 500 e 800 para uma a quatro linhas removidas, sem multiplicador por nível. O intervalo começa em 700 ms, reduz 80 ms a cada dez linhas e tem mínimo de 150 ms; o soft drop usa 80 ms.
+O jogo organiza o fluxo em três estados — TELA_INICIAL, JOGANDO e GAME_OVER —, com transições acionadas pelos controles e pelas condições da partida. A descrição por estados e transições acompanha a modelagem de sistemas reativos discutida por Harel (1987). O tabuleiro é uma matriz estática de 20 × 10 células e as sete formas são matrizes 4 × 4. A rotação transforma a matriz da peça por transposição e inversão das linhas. O firmware verifica colisões nas bordas e contra blocos fixos antes de cada movimento; quando a peça não pode descer, grava suas células no tabuleiro. Linhas completas são removidas e as superiores descem para ocupar o espaço. O OLED apresenta peça atual, prévia NEXT, pontuação e linhas removidas durante a partida.
 
-Os efeitos sonoros previstos para game over (Should) e para encaixe ou limpeza de linha (Could), além do recorde em EEPROM (Could), não foram implementados. O circuito contém apenas ESP32, OLED e quatro botões; não há buzzer. Também ficaram fora do escopo o hardware físico, o modo multijogador e a conectividade sem fio. A semente aleatória é iniciada por micros(); em cold starts do Wokwi, a sequência pode se repetir, o que limita a variedade observada nas capturas.
+Os requisitos obrigatórios de geração das peças, controle, rotação, queda, colisões, fixação, limpeza de linhas, pontuação e encerramento foram implementados no firmware. Entre os itens Should, foram entregues o painel NEXT e o aumento progressivo de velocidade. A tabela de pontos é 100, 300, 500 e 800 para uma a quatro linhas removidas, sem multiplicador por nível. O intervalo começa em 700 ms, reduz 80 ms a cada dez linhas e tem mínimo de 150 ms; o soft drop usa 80 ms. O game over exibe a pontuação final e permite iniciar nova partida por botão.
 
-Na reexecução registrada no Wokwi, foram observados o início, o painel NEXT, um comando DIREITA, o game over natural com zero pontos e zero linhas e o reinício. Os testes Python passaram em 6/6 casos; os testes C++ do firmware no host passaram em 7/7, cobrindo transição de estado, colisões, debounce, movimento, fixação, remoção de linha, pontuação, temporização e game over. A remoção de linha foi confirmada no teste host, mas não foi demonstrada visualmente no Wokwi.
+Os efeitos sonoros previstos para game over (Should) e para encaixe ou limpeza de linha (Could), além do recorde em EEPROM (Could), não foram implementados. O circuito contém apenas ESP32, OLED e quatro botões; não há buzzer. Também ficaram fora do escopo o modo multijogador e a conectividade sem fio. A semente aleatória é iniciada por micros(); em cold starts do Wokwi, a sequência pode se repetir, o que limita a variedade observada nas capturas.
 
-As evidências atuais não comprovam uma partida prolongada, o exercício repetido de todas as setas, a limpeza visual de linha no simulador ou o comportamento em placa física. Também não há uma captura do Trello que mostre simultaneamente uma etiqueta de categoria e o checklist completo. O repositório GitHub contém o firmware, o diagrama, o README, a matriz de testes e o runner host; seus arquivos e commits permitem rastrear a versão analisada (PROJETO INTEGRADOR TETRIS, 2026).
+Na reexecução do Wokwi foram observados início, painel NEXT, acionamento DIREITA, game over natural com zero pontos e zero linhas, e reinício. Os testes Python passaram em 6/6 casos; os sete testes C++ no host cobriram transição de estado, colisões, debounce, movimento, fixação, remoção de linha, pontuação, temporização e game over. A limpeza de linha foi confirmada pelo firmware no teste controlado do host.
+
+A validação ficou restrita ao Wokwi e aos testes no host, pois o grupo não dispõe de uma placa ESP32.
 
 ## Considerações finais
+
 O objetivo de integrar controles, regras de jogo, temporização e display em um protótipo jogável foi alcançado na simulação. A organização por requisitos e frentes ajudou a concluir as funções obrigatórias e a identificar os recursos opcionais não implementados.
 
-A validação ficou mais rastreável com testes do firmware no host e evidências recentes do Wokwi, mas ainda não demonstra todos os cenários de uso. Os próximos passos são capturar a limpeza de linha no simulador, executar uma sessão prolongada, testar cada comando de forma repetida e, se houver acesso, validar o circuito em hardware físico.
+A continuidade é ampliar os ensaios no Wokwi, com comandos repetidos e partidas prolongadas, e avaliar recursos opcionais como recorde e efeitos sonoros.
 
 **Palavras-chave: ESP32; Tetris; sistemas embarcados.**
 
@@ -44,9 +48,15 @@ A validação ficou mais rastreável com testes do firmware no host e evidência
 
 ADAFRUIT INDUSTRIES. Adafruit GFX Library. GitHub, 2026. Disponível em: https://github.com/adafruit/Adafruit-GFX-Library. Acesso em: 2 dez. 2026.
 
+AGILE BUSINESS CONSORTIUM. What is MoSCoW prioritization? 2026. Disponível em: https://www.agilebusiness.org/resource/what-is-moscow-prioritization/. Acesso em: 2 dez. 2026.
+
 ESPRESSIF SYSTEMS. Arduino ESP32. GitHub, 2026. Disponível em: https://github.com/espressif/arduino-esp32. Acesso em: 2 dez. 2026.
 
 GIL, Antonio Carlos. Como elaborar projetos de pesquisa. 6. ed. São Paulo: Atlas, 2017.
+
+HAREL, David. Statecharts: a visual formalism for complex systems. Science of Computer Programming, v. 8, n. 3, p. 231–274, 1987. DOI: https://doi.org/10.1016/0167-6423(87)90035-9.
+
+INTERNATIONAL ORGANIZATION FOR STANDARDIZATION; INTERNATIONAL ELECTROTECHNICAL COMMISSION; IEEE. Software and systems engineering — Software testing — Part 1: General concepts. ISO/IEC/IEEE 29119-1:2022. Geneva: ISO, 2022. Disponível em: https://www.iso.org/standard/81291.html.
 
 LEE, Edward A.; SESHIA, Sanjit A. Introduction to Embedded Systems: a Cyber-Physical Systems Approach. 2. ed. Cambridge: MIT Press, 2017.
 
