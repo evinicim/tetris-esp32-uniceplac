@@ -18,7 +18,7 @@ O estudo tem natureza aplicada, pois constrói e verifica um protótipo para ate
 
 O circuito usa ESP32 DevKit C v4, OLED SSD1306 de 128 × 64 pixels por I²C (SDA 21, SCL 22) e quatro botões nos GPIOs 32, 33, 25 e 26. Cada botão fecha para GND e utiliza INPUT_PULLUP. O programa em C++ usa Wire, Adafruit_GFX e Adafruit_SSD1306. A leitura aplica debounce de 50 ms e o laço usa millis() para temporizar a queda sem bloquear a partida. A configuração foi conferida com a documentação dos componentes (ADAFRUIT INDUSTRIES, 2026; ESPRESSIF SYSTEMS, 2026).
 
-No Trello, o cartão “Regras, Pontuação e Game Over” está classificado com as etiquetas Firmware e Produção/Concluído. Seu checklist registra 62 de 62 itens concluídos, incluindo detecção de linhas (9/9), remoção (10/10) e descida dos blocos (10/10). O cartão reúne tarefas, critérios e acompanhamento das funcionalidades do jogo (TRELLO, 2026).
+No Trello, o cartão [“Regras, Pontuação e Game Over”](https://trello.com/c/PQYrcZZI/14-regras-pontua%C3%A7%C3%A3o-e-game-over) está na lista Produção. A etiqueta de categoria é Firmware, enquanto Produção/Concluído indica o status. Seu checklist registra 62 de 62 itens concluídos, incluindo detecção de linhas (9/9), remoção (10/10) e descida dos blocos (10/10) (TRELLO, 2026).
 
 A validação combinou três meios: seis testes de um modelo lógico em Python; sete testes do sketch.ino compilado em C++ no computador com stubs para Arduino, Wire e display; e observação de cenários no Wokwi. A matriz relaciona requisito, condição, procedimento, resultado e ambiente. Os cenários verificam colisão, atualização de estado, resposta aos comandos, pontuação e tela de encerramento. A documentação segue conceitos de teste, execução e relato da ISO/IEC/IEEE 29119-1:2022. Os testes no host não equivalem à compilação para ESP32 nem a ensaios no circuito físico. A simulação foi executada no Wokwi, e o código-fonte, a matriz de testes e a documentação estão disponíveis no repositório GitHub, na branch main (WOKWI, 2026; PROJETO INTEGRADOR TETRIS, 2026).
 
@@ -64,7 +64,7 @@ PROJETO INTEGRADOR TETRIS. Tetris ESP32/UNICEPLAC. GitHub, 2026. Disponível em:
 
 SOMMERVILLE, Ian. Engenharia de software. 9. ed. São Paulo: Pearson, 2011.
 
-TRELLO. Trello: gerenciamento de projetos. 2026. Disponível em: https://trello.com. Acesso em: 2 dez. 2026.
+TRELLO. Regras, Pontuação e Game Over [cartão]. 2026. Disponível em: https://trello.com/c/PQYrcZZI/14-regras-pontua%C3%A7%C3%A3o-e-game-over. Acesso em: 2 dez. 2026.
 
 UNICEPLAC. Projeto Integrado de Engenharia de Produto: propostas do Projeto Integrador. Brasília: UNICEPLAC, 2026. Material da disciplina.
 
