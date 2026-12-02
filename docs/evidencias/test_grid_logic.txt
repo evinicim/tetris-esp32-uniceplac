@@ -1,0 +1,8 @@
+OK  test_spawn_ok
+OK  test_wall_collision
+OK  test_floor_and_fix
+OK  test_clear_single_line
+OK  test_game_over_spawn
+OK  test_score_table_simplified
+
+6/6 passando

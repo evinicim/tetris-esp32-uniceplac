@@ -1,0 +1,9 @@
+OK  start transitions from splash screen into game
+OK  firmware collision logic checks spawn, walls, and floor
+OK  50 ms debounce emits one event for a press
+OK  left input moves piece and is blocked at wall
+OK  firmware fixes piece, clears a line, and awards score
+OK  score table awards 100/300/500/800 and speed has a 150 ms floor
+OK  blocked spawn enters game over
+
+7/7 firmware host tests passing

@@ -67,9 +67,10 @@ wokwi-cli .
 
 ```bash
 python3 tests/test_grid_logic.py
+bash tests/run_firmware_host_tests.sh
 ```
 
-A matriz de rastreabilidade RF/RNF → caso → evidência está em `docs/matriz_testes.md`.
+Resultados registrados em `docs/evidencias/`. A suíte C++ compila o `sketch.ino` real no computador com stubs de Arduino/Wire/OLED; ela não substitui compilação para ESP32 nem teste em hardware físico. A matriz de rastreabilidade RF/RNF → caso → evidência está em `docs/matriz_testes.md`.
 
 ## Escopo MoSCoW (versão apresentada)
 

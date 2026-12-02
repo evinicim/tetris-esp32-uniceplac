@@ -175,6 +175,41 @@ const unsigned long SOFT_DROP_MS = 80;
 
 unsigned long intervaloQueda = QUEDA_INICIAL;
 
+// Protótipos explícitos: permitem compilar o mesmo firmware em testes C++
+// de host, além da geração automática de protótipos feita pela Arduino IDE.
+void setup();
+void loop();
+void executarTelaInicial();
+void executarJogo();
+void executarGameOver();
+void iniciarPartida();
+void atualizarBotoes();
+void atualizarBotao(Botao &botao);
+bool botaoMantido(const Botao &botao);
+bool algumBotaoPressionado();
+void processarControles();
+void atualizarQueda();
+void tentarDescer();
+void criarNovaPeca();
+void finalizarJogo();
+void fixarPeca();
+int removerLinhasCompletas();
+void atualizarPontuacao(int linhasRemovidas);
+void atualizarNivel();
+bool verificarColisao(int novoX, int novoY, const uint8_t forma[4][4]);
+void rotacionarPeca();
+void copiarForma(const uint8_t forma[4][4]);
+void limparGrid();
+char nomePeca(uint8_t tipo);
+void desenharTelaInicial();
+void desenharGameOver();
+void renderizarJogo();
+void desenharBorda();
+void desenharGrid();
+void desenharPecaAtual();
+void desenharPreview(uint8_t tipo, int startX, int startY);
+void desenharBloco(int gridX, int gridY);
+
 // =====================================================
 // SETUP
 // =====================================================
