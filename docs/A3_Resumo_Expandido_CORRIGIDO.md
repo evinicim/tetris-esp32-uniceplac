@@ -113,7 +113,7 @@ Estados: `TELA_INICIAL`, `JOGANDO`, `GAME_OVER`.
 
 ### 2.7 Versionamento
 
-- **GitHub:** *(link do repositório criado nesta correção — ver README)*  
+- **GitHub:** https://github.com/evinicim/tetris-esp32-uniceplac  
 - **README:** instruções de execução no Wokwi e mapa de hardware  
 - **Commits:** histórico no Git (código + docs + testes)  
 - **Wokwi:** https://wokwi.com/projects/472646115981907969 (simulador; não substitui o Git)  

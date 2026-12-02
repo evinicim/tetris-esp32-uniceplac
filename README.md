@@ -20,6 +20,7 @@ Simulação de um Tetris jogável no **ESP32 DevKit C v4** com display **OLED SS
 
 ## Links
 
+- Repositório GitHub: https://github.com/evinicim/tetris-esp32-uniceplac
 - Simulador Wokwi (projeto público): https://wokwi.com/projects/472646115981907969
 - Quadro Trello: https://trello.com/b/Vr97FMyw/projeto-integrador-uniceplac-tetris
 
