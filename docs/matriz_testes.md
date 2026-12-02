@@ -28,7 +28,7 @@
 | RF05 | Queda + soft drop | Observar queda; segurar ↓ | Queda periódica; soft drop ~80 ms | Aprovado* | 31/08 |
 | RF06 | Colisões | Executar host C++ e observar movimento no Wokwi | Teste do firmware cobre paredes, nascimento e chão; captura Wokwi mostra jogo rodando | Parcial (host com stubs) | 02/12/2026 |
 | RF07 | Fixação | Executar cenário de fixação do host C++ | Firmware fixa a peça no grid no teste | Aprovado no host com stubs | 02/12/2026 |
-| RF08 | Linhas | Completar linha no cenário controlado do host C++ | Firmware remove linha, registra evento e pontua; sem captura visual Wokwi | Aprovado no host; Wokwi não demonstrado | 02/12/2026 |
+| RF08 | Linhas | Completar linha no cenário controlado do host C++ e executar cenário isolado no Wokwi | Host verifica remoção, deslocamento e pontuação; captura Wokwi registra remoção de linha preparada e 100 pontos | Aprovado no host; cenário controlado observado no Wokwi, sem representar partida longa | 02/12/2026 |
 | RF09 | Score/linhas/nível | Completar linhas | Painel S/L/N; Serial Score/Linhas/Nivel | Aprovado* | 14/09 |
 | RF10 | Game over + reinício | Aguardar fim natural e acionar reinício | OLED/Serial de game over; transição `GAME_OVER -> JOGANDO` | Observado em Wokwi (08_02/08_04) | 02/12/2026 |
 
